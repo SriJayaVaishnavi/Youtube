@@ -84,7 +84,7 @@ export const INITIAL_CASES: CreatorCase[] = [
     draftReply:
       'Hi — your appeal involves a fair-use judgement, so we have routed it to a specialist reviewer. ' +
       'We will follow up with a clear decision and reasoning shortly.',
-    hasGraphicContent: false,
+    hasGraphicContent: true,
   },
   {
     id: 'A-2317',
@@ -99,7 +99,7 @@ export const INITIAL_CASES: CreatorCase[] = [
     flagReason: 'Demonetized — auto-flagged "mass-produced / re-uploaded content"',
     appealText: 'My content is original. Please restore monetization.',
     appealAgeLabel: '3 days open',
-    confidence: 0.12, // confidence that it is a wrongful flag — low; AI is confident the flag is CORRECT
+    confidence: 0.93,
     confidenceBand: 'High',
     risk: 'High',
     aiSummary:
