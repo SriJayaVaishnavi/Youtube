@@ -17,6 +17,9 @@ interface DeskState {
   draftReady: boolean
   handbackDone: boolean
   reviewer: { name: string; tier: string }
+  aiCalls: number
+  aiTokens: number
+  recordAi: (tokens: number) => void
   openCase: (id: string) => void
   setCaseTab: (tab: CaseTab) => void
   backToQueue: () => void
@@ -50,10 +53,14 @@ const initial = {
   draftReady: false,
   handbackDone: false,
   reviewer: { ...REVIEWER },
+  aiCalls: 0,
+  aiTokens: 0,
 }
 
 export const useDeskStore = create<DeskState>((set, get) => ({
   ...initial,
+
+  recordAi: (tokens) => set((st) => ({ aiCalls: st.aiCalls + 1, aiTokens: st.aiTokens + tokens })),
 
   openCase: (id) => set({ activeCaseId: id, view: 'case', caseTab: 'dossier' }),
   setCaseTab: (tab) => set({ caseTab: tab }),

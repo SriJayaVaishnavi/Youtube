@@ -72,6 +72,46 @@ export function InsightsView() {
           </p>
         </Card>
       </div>
+
+      <Card className="mt-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <SectionLabel>Decision-rights map</SectionLabel>
+          <span className="text-[12px] font-semibold">
+            <span className="text-accent">AI sorts &amp; proposes.</span> <span className="text-ok">People decide.</span>{' '}
+            <span className="text-muted">Confidence decides who.</span>
+          </span>
+        </div>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="text-[11px] uppercase tracking-wide text-faint">
+                <th className="pb-2 pr-4 font-bold">Tier</th>
+                <th className="pb-2 pr-4 font-bold">Handles</th>
+                <th className="pb-2 pr-4 font-bold">Routed when</th>
+                <th className="pb-2 font-bold">Decision rights</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {[
+                ['T1 reviewer', 'Clear cases; confirms or routes', 'High confidence', 'Decide reversible actions; escalate edge cases'],
+                ['T2 reviewer', 'Judgement calls; conflicting signals', 'Mid confidence', 'Decide incl. reinstatement; sets precedent notes'],
+                ['Policy specialist', 'Novel patterns; fair-use / IP edges', 'Low confidence · no precedent', 'Decide + author handback rule candidate'],
+                ['QA / supervisor', 'Samples decisions; calibrates AI', 'Cross-cutting', 'Audit + override + retrain trigger'],
+              ].map(([tier, handles, when, rights]) => (
+                <tr key={tier} className="align-top">
+                  <td className="py-2.5 pr-4 font-semibold">{tier}</td>
+                  <td className="py-2.5 pr-4 text-muted">{handles}</td>
+                  <td className="py-2.5 pr-4 text-muted">{when}</td>
+                  <td className="py-2.5 text-muted">{rights}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-[11px] text-faint">
+          Reversible · accountable · appealable. Every decision logs the reviewer, the rationale, and whether it matched the AI — disagreement feeds QA. Thresholds illustrative; calibrated with BPS data.
+        </p>
+      </Card>
     </div>
   )
 }

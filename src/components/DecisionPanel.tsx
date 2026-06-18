@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useDeskStore, activeCase as selectActiveCase } from '../store/useDeskStore'
 import type { Disposition } from '../types'
-import { Meter, DispositionPill, SectionLabel, Card } from './ui'
+import { Meter, DispositionPill, SectionLabel, Card, AiBadge } from './ui'
+import { useAiText } from '../hooks/useAiText'
+import { aiReasoning } from '../services/ai'
 
 const REC_LABEL: Record<Disposition, string> = {
   overturn: 'Overturn the flag',
@@ -19,6 +21,7 @@ export function DecisionPanel() {
   const c = useDeskStore(selectActiveCase)
   const decide = useDeskStore((s) => s.decide)
   const [rationale, setRationale] = useState('')
+  const reasoning = useAiText(c?.aiReasoning ?? '', () => aiReasoning(c!, c!.aiRecommendation), [c?.id])
   if (!c) return null
   const ready = rationale.trim().length > 0
   const act = (action: Disposition) => decide(action, rationale.trim())
@@ -27,7 +30,10 @@ export function DecisionPanel() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <Card className="p-5 lg:col-span-2">
         <div className="flex items-center justify-between gap-3">
-          <SectionLabel tone="accent">AI recommendation</SectionLabel>
+          <div className="flex items-center gap-2">
+            <SectionLabel tone="accent">AI recommendation</SectionLabel>
+            <AiBadge live={reasoning.live} loading={reasoning.loading} />
+          </div>
           <DispositionPill d={c.aiRecommendation} prefix="proposes" />
         </div>
 
@@ -41,7 +47,7 @@ export function DecisionPanel() {
           </span>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-ink/75">{c.aiReasoning}</p>
+        <p className={`mt-4 text-sm leading-relaxed text-ink/75 transition-opacity ${reasoning.loading ? 'opacity-60' : 'opacity-100'}`}>{reasoning.text}</p>
 
         <div className="mt-5">
           <SectionLabel>Comparable past cases</SectionLabel>

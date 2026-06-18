@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { useDeskStore, activeCase as selectActiveCase } from '../store/useDeskStore'
 import { WellbeingShield } from './WellbeingShield'
-import { Avatar, Meter, DispositionPill, SectionLabel, Card } from './ui'
+import { Avatar, Meter, DispositionPill, SectionLabel, Card, AiBadge } from './ui'
+import { useAiText } from '../hooks/useAiText'
+import { aiSummary } from '../services/ai'
 
 /* Turn "[Content ID]"-style inline source brackets into superscript footnote
    markers. Keeps the prose clean, makes claims feel cited, and (deliberately)
@@ -42,6 +44,7 @@ function Pane({ title, children, className = '' }: { title: string; children: Re
 
 export function EvidenceDossier() {
   const c = useDeskStore(selectActiveCase)
+  const summary = useAiText(c?.aiSummary ?? '', () => aiSummary(c!), [c?.id])
   if (!c) return null
 
   return (
@@ -56,6 +59,7 @@ export function EvidenceDossier() {
                 ✦
               </span>
               <SectionLabel tone="accent">AI-assembled summary</SectionLabel>
+              <AiBadge live={summary.live} loading={summary.loading} />
             </div>
             <div className="flex items-center gap-3">
               <div className="hidden items-center gap-2 sm:flex">
@@ -67,8 +71,8 @@ export function EvidenceDossier() {
               <DispositionPill d={c.aiRecommendation} prefix="proposes" />
             </div>
           </div>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink/80">
-            <CitedSummary text={c.aiSummary} />
+          <p className={`mt-3 text-[15px] leading-relaxed text-ink/80 transition-opacity ${summary.loading ? 'opacity-60' : 'opacity-100'}`}>
+            <CitedSummary text={summary.text} />
           </p>
           <p className="mt-2 text-[11px] italic text-faint">
             Superscripts cite the originality signals below. A proposal only — the decision is yours.

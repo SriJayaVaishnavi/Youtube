@@ -2,6 +2,7 @@ import { useDeskStore } from '../store/useDeskStore'
 import type { DeskCase } from '../store/useDeskStore'
 import type { RiskLevel } from '../types'
 import { Avatar, Meter, RiskBadge, DispositionPill } from './ui'
+import { routeFor } from '../lib/routing'
 
 const RISK_ORDER: Record<RiskLevel, number> = { High: 0, Medium: 1, Low: 2 }
 const RISK_SPINE: Record<RiskLevel, string> = {
@@ -35,6 +36,7 @@ function QueueRow({ c, index, onOpen }: { c: DeskCase; index: number; onOpen: (i
           <span className="tnum text-faint">{Math.round(c.confidence * 100)}%</span>
         </div>
         <Meter value={c.confidence} bars={20} tone={c.risk === 'High' ? 'accent' : 'ink'} />
+        <div className="mt-1 text-[10px] font-semibold text-faint">→ {routeFor(c.confidence).lane} · {routeFor(c.confidence).tier}</div>
       </div>
 
       <div className="flex w-32 shrink-0 flex-col items-end gap-1.5">

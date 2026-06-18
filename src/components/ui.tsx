@@ -128,6 +128,20 @@ export function Card({
   )
 }
 
+export function AiBadge({ live, loading }: { live: boolean; loading?: boolean }) {
+  const label = loading ? 'AI · working…' : live ? 'AI · live' : 'AI · scripted'
+  const dot = loading ? 'bg-warn animate-pulse' : live ? 'bg-emerald-500' : 'bg-faint'
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent"
+      title={live ? 'Generated live by the LLM' : 'Scripted fallback (no live AI this run)'}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
+      {label}
+    </span>
+  )
+}
+
 export function SectionLabel({ children, tone = 'muted' }: { children: ReactNode; tone?: 'muted' | 'accent' }) {
   return (
     <div

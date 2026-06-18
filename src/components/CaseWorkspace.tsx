@@ -2,7 +2,9 @@ import { useDeskStore, activeCase as selectActiveCase } from '../store/useDeskSt
 import { EvidenceDossier } from './EvidenceDossier'
 import { DecisionPanel } from './DecisionPanel'
 import { ExplanationComposer } from './ExplanationComposer'
+import { HitlBar } from './HitlBar'
 import { Avatar, RiskBadge } from './ui'
+import { routeFor } from '../lib/routing'
 import type { CaseStatus } from '../types'
 
 const TABS = [
@@ -25,6 +27,8 @@ export function CaseWorkspace() {
   const backToQueue = useDeskStore((s) => s.backToQueue)
   if (!c) return null
   const explanationEnabled = c.status === 'overturned'
+  const route = routeFor(c.confidence)
+  const hitlStep = caseTab === 'explanation' ? 3 : caseTab === 'decision' ? 2 : 1
 
   return (
     <div className="w-full animate-fade-in">
@@ -47,15 +51,28 @@ export function CaseWorkspace() {
               <span className="font-mono text-xs text-faint tnum">{c.id}</span>
             </div>
             <div className="text-sm text-muted">{c.creator.channel} · {c.flagReason}</div>
+            <div className="mt-1.5 inline-flex items-center gap-2 rounded-full bg-accent/5 px-2.5 py-1 text-[11px] font-medium text-muted ring-1 ring-accent/15">
+              <svg viewBox="0 0 24 24" className="h-3 w-3 fill-accent"><path d="M1 21h22L12 2z" /></svg>
+              Auto-flagged by classifier · appeal auto-denied in 1.2s · now in front of a human
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-2.5">
+          <span
+            className="inline-flex flex-col items-end rounded-lg bg-page px-3 py-1.5 text-right ring-1 ring-line"
+            title="Confidence decides who: which lane and tier this appeal is routed to"
+          >
+            <span className="text-[10px] font-bold uppercase tracking-wide text-faint">{route.note} → routed to</span>
+            <span className="text-[12px] font-bold text-ink">{route.lane} · {route.tier}</span>
+          </span>
           <RiskBadge risk={c.risk} />
           <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide ring-1 ${STATUS_TONE[c.status]}`}>
             {c.status}
           </span>
         </div>
       </header>
+
+      <HitlBar active={hitlStep} />
 
       <div className="mb-5 flex gap-1 border-b border-line">
         {TABS.map((t) => {

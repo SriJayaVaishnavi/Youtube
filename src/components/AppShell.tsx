@@ -107,6 +107,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const openCase = useDeskStore((s) => s.openCase)
   const view = useDeskStore((s) => s.view)
   const cases = useDeskStore((s) => s.cases)
+  const aiCalls = useDeskStore((s) => s.aiCalls)
+  const aiTokens = useDeskStore((s) => s.aiTokens)
   const count = useDeskStore(openCaseCount)
 
   const [menu, setMenu] = useState<Menu>(null)
@@ -169,6 +171,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2.5">
+          <span
+            className="hidden items-center gap-1.5 rounded-lg bg-white/[0.07] px-2.5 py-1.5 text-[12px] font-medium text-white/55 ring-1 ring-white/10 tnum md:flex"
+            title="Live LLM usage this session (assemble · recommend · draft jobs)"
+          >
+            <span className="text-accent">✦</span>
+            {aiCalls > 0 ? <>AI · {aiCalls} calls · {aiTokens.toLocaleString()} tok</> : <>AI · ready</>}
+          </span>
           <button
             onClick={() => { setPalette(true); setMenu(null) }}
             className="hidden items-center gap-2 rounded-lg bg-white/[0.07] px-3 py-1.5 text-[13px] text-white/45 ring-1 ring-white/10 transition-colors hover:bg-white/10 lg:flex"

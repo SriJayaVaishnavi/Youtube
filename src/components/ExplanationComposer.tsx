@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDeskStore, activeCase as selectActiveCase } from '../store/useDeskStore'
-import { Avatar, SectionLabel, Card } from './ui'
+import { Avatar, SectionLabel, Card, AiBadge } from './ui'
+import { useAiText } from '../hooks/useAiText'
+import { aiDraftReply } from '../services/ai'
 
 export function ExplanationComposer() {
   const c = useDeskStore(selectActiveCase)
@@ -10,6 +12,11 @@ export function ExplanationComposer() {
   const sendReply = useDeskStore((s) => s.sendReply)
   const [text, setText] = useState(c?.draftReply ?? '')
   const [edited, setEdited] = useState(false)
+  const draft = useAiText(c?.draftReply ?? '', () => aiDraftReply(c!, 'overturn'), [c?.id])
+  useEffect(() => {
+    if (!edited) setText(draft.text)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft.text])
   if (!c) return null
 
   const canSend = draftReady || edited
@@ -41,6 +48,7 @@ export function ExplanationComposer() {
               ✦
             </span>
             <SectionLabel tone="accent">Draft reply to creator</SectionLabel>
+            <AiBadge live={draft.live} loading={draft.loading} />
           </div>
           <p className="mb-3 text-[13px] text-muted">AI drafts; you edit and sign. No reply is sent unread.</p>
 
