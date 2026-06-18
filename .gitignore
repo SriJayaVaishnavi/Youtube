@@ -2,3 +2,8 @@ node_modules
 dist
 .env
 *.local
+
+# build artifacts (tsc -b composite output)
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
