@@ -81,7 +81,9 @@ export const useDeskStore = create<DeskState>((set, get) => ({
       action === 'overturn' ? 'overturned' : action === 'uphold' ? 'upheld' : 'escalated'
     const cases = st.cases.map((c) => (c.id === active.id ? { ...c, status } : c))
     if (action === 'overturn') {
-      set({ cases, decisionLog: [...st.decisionLog, entry], caseTab: 'explanation', draftReady: false })
+      // Stay in the workspace and jump to the explanation composer (view is
+      // already 'case'; set it explicitly so the branch is self-contained).
+      set({ cases, decisionLog: [...st.decisionLog, entry], view: 'case', caseTab: 'explanation', draftReady: false })
     } else {
       set({ cases, decisionLog: [...st.decisionLog, entry], view: 'queue', activeCaseId: null })
     }
@@ -99,6 +101,8 @@ export const useDeskStore = create<DeskState>((set, get) => ({
 
   completeHandback: () => set({ handbackDone: true, view: 'queue', activeCaseId: null }),
 
+  // `...initial` restores scalar/flag state; cases + reviewer are rebuilt from
+  // source so a reset never reuses (and thus never mutates) the seed objects.
   resetDemo: () => set({ ...initial, cases: freshCases(), reviewer: { ...REVIEWER } }),
 }))
 
