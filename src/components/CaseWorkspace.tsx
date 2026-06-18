@@ -1,3 +1,84 @@
+import { useDeskStore, activeCase as selectActiveCase } from '../store/useDeskStore'
+import { EvidenceDossier } from './EvidenceDossier'
+import { DecisionPanel } from './DecisionPanel'
+import { ExplanationComposer } from './ExplanationComposer'
+import { Avatar, RiskBadge } from './ui'
+import type { CaseStatus } from '../types'
+
+const TABS = [
+  { id: 'dossier', label: 'Dossier' },
+  { id: 'decision', label: 'Decision' },
+  { id: 'explanation', label: 'Explanation' },
+] as const
+
+const STATUS_TONE: Record<CaseStatus, string> = {
+  open: 'bg-ink/5 text-muted ring-line',
+  overturned: 'bg-ok/10 text-ok ring-ok/20',
+  upheld: 'bg-ink/10 text-ink ring-ink/15',
+  escalated: 'bg-warn/10 text-warn ring-warn/20',
+}
+
 export function CaseWorkspace() {
-  return <div>Case workspace</div>
+  const c = useDeskStore(selectActiveCase)
+  const caseTab = useDeskStore((s) => s.caseTab)
+  const setCaseTab = useDeskStore((s) => s.setCaseTab)
+  const backToQueue = useDeskStore((s) => s.backToQueue)
+  if (!c) return null
+  const explanationEnabled = c.status === 'overturned'
+
+  return (
+    <div className="mx-auto max-w-5xl animate-fade-in">
+      <button
+        onClick={backToQueue}
+        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"
+      >
+        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+        Back to queue
+      </button>
+
+      <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5">
+          <Avatar name={c.creator.name} size="lg" />
+          <div>
+            <div className="flex items-center gap-2.5">
+              <h1 className="font-display text-2xl font-extrabold tracking-tight">{c.creator.name}</h1>
+              <span className="font-mono text-xs text-faint tnum">{c.id}</span>
+            </div>
+            <div className="text-sm text-muted">{c.creator.channel} · {c.flagReason}</div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <RiskBadge risk={c.risk} />
+          <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide ring-1 ${STATUS_TONE[c.status]}`}>
+            {c.status}
+          </span>
+        </div>
+      </header>
+
+      <div className="mb-5 flex gap-1 border-b border-line">
+        {TABS.map((t) => {
+          const disabled = t.id === 'explanation' && !explanationEnabled
+          const active = caseTab === t.id
+          return (
+            <button
+              key={t.id}
+              disabled={disabled}
+              onClick={() => setCaseTab(t.id)}
+              className={`relative -mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
+                active ? 'border-accent text-ink' : 'border-transparent text-faint'
+              } ${disabled ? 'cursor-not-allowed opacity-40' : 'hover:text-ink'}`}
+            >
+              {t.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {caseTab === 'dossier' && <EvidenceDossier />}
+      {caseTab === 'decision' && <DecisionPanel />}
+      {caseTab === 'explanation' && explanationEnabled && <ExplanationComposer />}
+    </div>
+  )
 }
