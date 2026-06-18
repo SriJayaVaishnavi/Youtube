@@ -65,7 +65,7 @@ export function AppealQueue() {
   const oldest = open.reduce((max, c) => Math.max(max, parseInt(c.appealAgeLabel, 10) || 0), 0)
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <header className="mb-6 flex items-end justify-between">
         <div>
           <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted shadow-card ring-1 ring-line">

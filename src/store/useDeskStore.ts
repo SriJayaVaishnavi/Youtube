@@ -3,7 +3,7 @@ import { INITIAL_CASES, REVIEWER } from '../data/cases'
 import type { CaseStatus, CreatorCase, DecisionLogEntry, Disposition } from '../types'
 
 export type DeskCase = CreatorCase & { status: CaseStatus }
-type View = 'queue' | 'case' | 'handback'
+type View = 'queue' | 'case' | 'handback' | 'resolved' | 'insights'
 type CaseTab = 'dossier' | 'decision' | 'explanation'
 
 interface DeskState {
@@ -20,6 +20,8 @@ interface DeskState {
   openCase: (id: string) => void
   setCaseTab: (tab: CaseTab) => void
   backToQueue: () => void
+  showResolved: () => void
+  showInsights: () => void
   toggleShield: () => void
   revealContent: (caseId: string) => void
   decide: (action: Disposition, rationale: string) => void
@@ -56,6 +58,8 @@ export const useDeskStore = create<DeskState>((set, get) => ({
   openCase: (id) => set({ activeCaseId: id, view: 'case', caseTab: 'dossier' }),
   setCaseTab: (tab) => set({ caseTab: tab }),
   backToQueue: () => set({ view: 'queue', activeCaseId: null }),
+  showResolved: () => set({ view: 'resolved', activeCaseId: null }),
+  showInsights: () => set({ view: 'insights', activeCaseId: null }),
   toggleShield: () => set((st) => ({ shieldOn: !st.shieldOn })),
 
   revealContent: (caseId) =>

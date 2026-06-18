@@ -16,7 +16,7 @@ export function ExplanationComposer() {
   const acknowledged = draftReady || edited
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
+    <div className="w-full space-y-4">
       <div className="flex items-center gap-2 rounded-lg bg-ok/10 px-4 py-2.5 text-sm font-medium text-ok ring-1 ring-ok/20">
         <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
           <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
@@ -24,7 +24,8 @@ export function ExplanationComposer() {
         Flag overturned. Now close the loop with a human reply — not a form letter.
       </div>
 
-      <Card className="overflow-hidden">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <Card className="overflow-hidden lg:col-span-8">
         <div className="flex items-center gap-3 border-b border-line bg-page px-5 py-3">
           <Avatar name={c.creator.name} size="sm" />
           <div className="min-w-0 text-sm">
@@ -93,6 +94,32 @@ export function ExplanationComposer() {
           </div>
         </div>
       </Card>
+
+      {/* Context side panel — what sending this reply does */}
+      <div className="space-y-4 lg:col-span-4">
+        <Card className="p-5">
+          <SectionLabel>On send</SectionLabel>
+          <ul className="mt-3 space-y-3 text-sm">
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ok/10 text-ok">✓</span>
+              <span><span className="font-semibold">{c.creator.name}</span> regains monetization immediately.</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ok/10 text-ok">✓</span>
+              <span>The reply is signed by <span className="font-semibold">{reviewer.name}</span> — a named person, not "the system".</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ok/10 text-ok">✓</span>
+              <span>Case <span className="font-mono text-xs text-faint">{c.id}</span> closes as <span className="font-semibold text-ok">overturned</span>.</span>
+            </li>
+          </ul>
+        </Card>
+        <Card className="p-5">
+          <SectionLabel>Why this was overturned</SectionLabel>
+          <p className="mt-2 text-[13px] leading-relaxed text-muted">{c.aiReasoning}</p>
+        </Card>
+      </div>
+      </div>
     </div>
   )
 }

@@ -27,7 +27,7 @@ export function CaseWorkspace() {
   const explanationEnabled = c.status === 'overturned'
 
   return (
-    <div className="mx-auto max-w-5xl animate-fade-in">
+    <div className="w-full animate-fade-in">
       <button
         onClick={backToQueue}
         className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"

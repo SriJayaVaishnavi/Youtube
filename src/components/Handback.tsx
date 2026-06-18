@@ -22,7 +22,7 @@ export function Handback() {
   const [proposed, setProposed] = useState(false)
 
   return (
-    <div className="mx-auto max-w-3xl animate-fade-in space-y-5">
+    <div className="w-full animate-fade-in space-y-5">
       <header>
         <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-ok/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-ok ring-1 ring-ok/20">
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current">
@@ -37,6 +37,8 @@ export function Handback() {
         </p>
       </header>
 
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+      <div className="space-y-4 lg:col-span-7">
       <Card className="p-5">
         <div className="flex items-center gap-2.5">
           <StepBadge n={1} />
@@ -73,15 +75,16 @@ export function Handback() {
           </p>
         )}
       </Card>
+      </div>
 
-      <div className="relative overflow-hidden rounded-xl2 border border-accent/25 bg-gradient-to-br from-accent/[0.06] to-transparent p-5">
+      <div className="relative flex flex-col justify-center overflow-hidden rounded-xl2 border border-accent/25 bg-gradient-to-br from-accent/[0.06] to-transparent p-6 lg:col-span-5">
         <div className="flex items-center gap-2.5">
           <StepBadge n={3} />
           <SectionLabel tone="accent">Projected queue shrink</SectionLabel>
         </div>
-        <div className="mt-4 flex items-end gap-5">
-          <div className="font-display text-5xl font-extrabold tabular-nums text-accent">−18%</div>
-          <div className="flex-1 pb-1">
+        <div className="mt-4">
+          <div className="font-display text-6xl font-extrabold tabular-nums text-accent">−18%</div>
+          <div className="mt-4">
             <div className="relative h-3.5 w-full overflow-hidden rounded-full bg-line">
               <div
                 className="h-full rounded-full bg-accent transition-[width] duration-1000 ease-out"
@@ -93,7 +96,11 @@ export function Handback() {
               <span className="italic">illustrative simulation</span>
             </div>
           </div>
+          <p className="mt-4 text-[13px] leading-relaxed text-muted">
+            Fixing the classifier once retires a recurring class of false positives — fewer honest creators wrongly demonetized, and a smaller queue next quarter.
+          </p>
         </div>
+      </div>
       </div>
 
       <button
