@@ -83,10 +83,16 @@ export function CaseWorkspace() {
               key={t.id}
               disabled={disabled}
               onClick={() => setCaseTab(t.id)}
-              className={`relative -mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
+              title={disabled ? 'Unlocks after you decide on the case' : undefined}
+              className={`relative -mb-px inline-flex items-center gap-1.5 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
                 active ? 'border-accent text-ink' : 'border-transparent text-faint'
-              } ${disabled ? 'cursor-not-allowed opacity-40' : 'hover:text-ink'}`}
+              } ${disabled ? 'cursor-not-allowed opacity-50' : 'hover:text-ink'}`}
             >
+              {disabled && (
+                <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden>
+                  <path d="M12 1a5 5 0 00-5 5v3H5v13h14V9h-2V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z" />
+                </svg>
+              )}
               {t.label}
             </button>
           )

@@ -14,17 +14,19 @@ test('shows the AI recommendation and confidence', () => {
   expect(screen.getByText(/0\.91/)).toBeInTheDocument()
 })
 
-test('action buttons are disabled until a rationale is entered', async () => {
+test('rationale is prefilled so actions are clickable, and clearing it re-disables (still required)', async () => {
   render(<DecisionPanel />)
   const overturn = screen.getByRole('button', { name: /^Overturn$/i })
-  expect(overturn).toBeDisabled()
-  await userEvent.type(screen.getByPlaceholderText(/one-line rationale/i), 'Clean record, strong signals.')
   expect(overturn).toBeEnabled()
+  await userEvent.clear(screen.getByPlaceholderText(/one-line rationale/i))
+  expect(overturn).toBeDisabled()
 })
 
-test('clicking Overturn commits the decision with the rationale', async () => {
+test('clicking Overturn commits the decision with an edited rationale', async () => {
   render(<DecisionPanel />)
-  await userEvent.type(screen.getByPlaceholderText(/one-line rationale/i), 'Clean record, strong signals.')
+  const input = screen.getByPlaceholderText(/one-line rationale/i)
+  await userEvent.clear(input)
+  await userEvent.type(input, 'Clean record, strong signals.')
   await userEvent.click(screen.getByRole('button', { name: /^Overturn$/i }))
   const entry = useDeskStore.getState().decisionLog.at(-1)!
   expect(entry.action).toBe('overturn')

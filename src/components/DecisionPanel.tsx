@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useDeskStore, activeCase as selectActiveCase } from '../store/useDeskStore'
 import type { Disposition } from '../types'
 import { Meter, DispositionPill, SectionLabel, Card, AiBadge } from './ui'
@@ -11,6 +11,14 @@ const REC_LABEL: Record<Disposition, string> = {
   escalate: 'Escalate for deeper review',
 }
 
+// Prefilled (editable) so the reviewer can decide in one click — the rationale
+// stays required and logged, it just isn't a blank wall. Clearing it re-disables.
+const SUGGESTED: Record<Disposition, string> = {
+  overturn: 'Strong originality signals and a clean long-term record — the flag is a false positive.',
+  uphold: 'Duplicate re-uploads with negligible transformation and repeat valid strikes — flag is well-supported.',
+  escalate: 'Conflicting originality signals and an unresolved fair-use question — route to a T2 specialist.',
+}
+
 const ACTIONS: { id: Disposition; word: string; desc: string; cls: string }[] = [
   { id: 'overturn', word: 'Overturn', desc: 'Restore monetization', cls: 'bg-ok text-white hover:bg-ok-deep' },
   { id: 'uphold', word: 'Uphold', desc: 'Flag stands; stays suspended', cls: 'bg-ink text-white hover:bg-ink-soft' },
@@ -20,8 +28,13 @@ const ACTIONS: { id: Disposition; word: string; desc: string; cls: string }[] = 
 export function DecisionPanel() {
   const c = useDeskStore(selectActiveCase)
   const decide = useDeskStore((s) => s.decide)
-  const [rationale, setRationale] = useState('')
+  const [rationale, setRationale] = useState(c ? SUGGESTED[c.aiRecommendation] : '')
   const reasoning = useAiText(c?.aiReasoning ?? '', () => aiReasoning(c!, c!.aiRecommendation), [c?.id])
+  // Reset the suggested rationale when the active case changes.
+  useEffect(() => {
+    if (c) setRationale(SUGGESTED[c.aiRecommendation])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [c?.id])
   if (!c) return null
   const ready = rationale.trim().length > 0
   const act = (action: Disposition) => decide(action, rationale.trim())
@@ -71,12 +84,16 @@ export function DecisionPanel() {
           AI proposes — you decide. A one-line rationale is required and written to the decision log.
         </p>
 
-        <label className="mt-4 block text-[11px] font-semibold uppercase tracking-wide text-faint">Rationale</label>
-        <input
+        <div className="mt-4 flex items-center justify-between">
+          <label className="block text-[11px] font-semibold uppercase tracking-wide text-faint">Rationale</label>
+          <span className="text-[10px] text-faint tnum">{rationale.trim().length} chars · editable</span>
+        </div>
+        <textarea
           value={rationale}
           onChange={(e) => setRationale(e.target.value)}
           placeholder="one-line rationale (required)"
-          className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none ring-accent/20 transition-shadow placeholder:text-faint focus:border-accent focus:ring-2"
+          rows={4}
+          className="mt-1.5 w-full resize-y rounded-lg border border-line bg-white px-3 py-2.5 text-sm leading-relaxed outline-none ring-accent/20 transition-shadow placeholder:text-faint focus:border-accent focus:ring-2"
         />
 
         <div className="mt-4 flex flex-col gap-2.5">
