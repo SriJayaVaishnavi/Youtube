@@ -1,6 +1,6 @@
 import type { CreatorCase } from '../types'
 
-export const REVIEWER = { name: 'Maya R.', tier: 'T1 Reviewer' }
+export const REVIEWER = { name: 'Maya R.', tier: 'Trust & Safety · Creator Appeals (Tier 1)' }
 
 export const INITIAL_CASES: CreatorCase[] = [
   {

@@ -99,8 +99,8 @@ export function AppealQueue() {
                 <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
               </svg>
             </div>
-            <div className="font-display text-lg font-bold">Queue clear</div>
-            <p className="text-sm text-muted">No open appeals. Reset the demo to run it again.</p>
+            <div className="font-display text-lg font-bold">You're all caught up</div>
+            <p className="text-sm text-muted">No open appeals in the Tier 1 queue right now.</p>
           </div>
         )}
       </div>
