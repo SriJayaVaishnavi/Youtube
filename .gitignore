@@ -7,3 +7,7 @@ dist
 *.tsbuildinfo
 vite.config.js
 vite.config.d.ts
+
+# demo media and screen-recording tool working dirs
+.ndemo/
+demo/

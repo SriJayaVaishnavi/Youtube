@@ -147,10 +147,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             className="bg-clip-text font-display text-[17px] font-extrabold tracking-tight text-transparent"
             style={{ backgroundImage: 'linear-gradient(90deg,#fff 0%,#fff 44%,#ff7a7a 56%,#ff2a2a 78%)' }}
           >
-            TCS × YouTube
+            Evidence Desk
           </span>
-          <span className="mx-1 hidden h-5 w-px bg-white/15 sm:block" />
-          <span className="hidden text-[13px] font-semibold tracking-tight text-white/70 sm:block">Evidence Desk</span>
         </button>
 
         <nav className="ml-2 hidden items-center gap-1 md:flex">

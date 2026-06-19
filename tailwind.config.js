@@ -16,9 +16,9 @@ export default {
         page: '#f7f7f5',
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Roboto"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Roboto"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Roboto Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       boxShadow: {
         card: '0 1px 2px rgba(15,15,15,0.04), 0 10px 30px -18px rgba(15,15,15,0.18)',
